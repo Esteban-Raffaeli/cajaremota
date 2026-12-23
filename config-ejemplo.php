@@ -13,6 +13,12 @@ return [
   'smtp_clave'       => 'PONÉ_LA_CLAVE_DEL_CORREO',
   'remitente_nombre' => 'CajaRemota',
 
+  // Opcionales (si no se definen, usan los valores por defecto del servidor)
+  // 'sitio_url'         => 'https://cajaremota.com',
+  // 'admins'            => ['nartraxgg@gmail.com'],
+  // 'soporte_destino'   => 'nartraxgg@gmail.com',
+  // 'soporte_remitente' => 'no-reply@cajaremota.com',
+
   // Mercado Pago: hasta completarlo, los pagos automáticos quedan apagados
   // 'mp_token'   => 'PONÉ_EL_ACCESS_TOKEN',
   // 'mp_secreto' => 'PONÉ_LA_CLAVE_DE_WEBHOOKS',

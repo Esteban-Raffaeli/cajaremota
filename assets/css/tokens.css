@@ -1,0 +1,25 @@
+:root {
+  --bg: #fff8ee;
+  --card: #fffdf9;
+  --soft: #f7ead6;
+  --ln: #eedfca;
+  --tan: #cdb79c;
+  --mu: #7a6656;
+  --ink: #2a1a12;
+  --ac: #e63b2e;
+  --ac2: #c92f23;
+  --onac: #fff;
+  --ok: #2f8f4e;
+  --warn: #c77d00;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

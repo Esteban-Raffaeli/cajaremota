@@ -4,6 +4,8 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 RewriteEngine On
+# Bloquea cualquier acceso HTTP directo a módulos internos del servidor (api/_bootstrap.php, api/_src/...)
+RewriteRule ^api/_ - [F,L]
 # Deja pasar la sesión de la caja (header Authorization) hasta PHP
 RewriteCond %{HTTP:Authorization} .
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -26,19 +28,21 @@ RewriteRule ^((?:sistema-para|guia)-[a-z-]+)$ /$1.html [L]
 </FilesMatch>
 AddType application/manifest+json .webmanifest
 
-# El panel de administración no aparece en Google
+# El panel de administración no aparece en Google y cabeceras de seguridad
 <IfModule mod_headers.c>
   SetEnvIf Request_URI "^/admin" NOINDEX
   Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   # La caja y la vista del dueño son para clientes: tampoco aparecen en Google
   <FilesMatch "^(app|dueno)\.html$">
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
 
-# Los archivos internos del servidor (api/_base.php, api/_correo.php) no se abren desde afuera
+# Los archivos internos del servidor (api/_bootstrap.php, api/_src/...) no se abren desde afuera
 <FilesMatch "^_.*\.php$">
   Require all denied
 </FilesMatch>

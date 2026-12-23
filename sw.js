@@ -1,9 +1,59 @@
 /* CajaRemota · funciona sin internet
    Guarda en la compu los archivos de la app para que abra aunque se corte la conexión.
    Cuando subas una versión nueva, cambiá el número de VERSION para que todas las cajas la bajen. */
-const VERSION = 'cr-8';
-const ARCHIVOS = ['index.html', 'app.html', 'dueno.html', 'manifest.webmanifest', 'dueno.webmanifest', 'icono.svg',
-  'icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png'];
+const VERSION = 'cr-9';
+const ARCHIVOS = [
+  'index.html',
+  'app.html',
+  'dueno.html',
+  'manifest.webmanifest',
+  'dueno.webmanifest',
+  'icono.svg',
+  'icono-192.png',
+  'icono-512.png',
+  'icono-maskable-512.png',
+  'apple-touch-icon.png',
+  'assets/css/tokens.css',
+  'assets/css/caja.css',
+  'assets/css/dueno.css',
+  'assets/css/inicio.css',
+  'assets/js/core/crypto.js',
+  'assets/js/core/env.js',
+  'assets/js/core/formato.js',
+  'assets/js/core/http.js',
+  'assets/js/core/pwa.js',
+  'assets/js/core/storage.js',
+  'assets/js/domain/cierres.js',
+  'assets/js/domain/estadisticas.js',
+  'assets/js/domain/fiado.js',
+  'assets/js/domain/medios-pago.js',
+  'assets/js/domain/planillas.js',
+  'assets/js/domain/productos.js',
+  'assets/js/domain/seed.js',
+  'assets/js/nichos/base.js',
+  'assets/js/nichos/catalogo.js',
+  'assets/js/nichos/registro.js',
+  'assets/js/ui/dom.js',
+  'assets/js/ui/modal.js',
+  'assets/js/ui/notificaciones.js',
+  'assets/js/ui/sonidos.js',
+  'assets/js/ui/temas.js',
+  'assets/js/caja/estado.js',
+  'assets/js/caja/main.js',
+  'assets/js/caja/nube.js',
+  'assets/js/caja/teclado.js',
+  'assets/js/caja/tickets.js',
+  'assets/js/caja/vista-ajustes.js',
+  'assets/js/caja/vista-caja.js',
+  'assets/js/caja/vista-cierre.js',
+  'assets/js/caja/vista-facturas.js',
+  'assets/js/caja/vista-fiado.js',
+  'assets/js/caja/vista-panel.js',
+  'assets/js/caja/vista-productos.js',
+  'assets/js/caja/vista-soporte.js',
+  'assets/js/dueno/main.js',
+  'assets/js/inicio/main.js',
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
