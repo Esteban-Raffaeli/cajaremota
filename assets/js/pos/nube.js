@@ -1,6 +1,6 @@
 import { hashPw } from '../core/crypto.js';
 import { REAL } from '../core/env.js';
-import { DAY, esc, fCorta, fFecha, fmt2 } from '../core/formato.js';
+import { DAY, esc, fCorta, fFecha, fmt2, uid } from '../core/formato.js';
 import { crearClienteApi } from '../core/http.js';
 import { borrarClaves, guardarJson, guardarTexto, leerTexto } from '../core/storage.js';
 import { $, $$, onEnter } from '../ui/dom.js';
@@ -22,7 +22,6 @@ import {
   pendientes,
   S,
   sinCostos,
-  uid,
 } from './estado.js';
 
 export const api = crearClienteApi({

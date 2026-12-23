@@ -1,7 +1,7 @@
 /* CajaRemota · funciona sin internet
    Guarda en la compu los archivos de la app para que abra aunque se corte la conexión.
    Cuando subas una versión nueva, cambiá el número de VERSION para que todas las cajas la bajen. */
-const VERSION = 'cr-9';
+const VERSION = 'cr-11';
 const ARCHIVOS = [
   'index.html',
   'app.html',
@@ -38,25 +38,32 @@ const ARCHIVOS = [
   'assets/js/ui/notificaciones.js',
   'assets/js/ui/sonidos.js',
   'assets/js/ui/temas.js',
-  'assets/js/caja/estado.js',
-  'assets/js/caja/main.js',
-  'assets/js/caja/nube.js',
-  'assets/js/caja/teclado.js',
-  'assets/js/caja/tickets.js',
-  'assets/js/caja/vista-ajustes.js',
-  'assets/js/caja/vista-caja.js',
-  'assets/js/caja/vista-cierre.js',
-  'assets/js/caja/vista-facturas.js',
-  'assets/js/caja/vista-fiado.js',
-  'assets/js/caja/vista-panel.js',
-  'assets/js/caja/vista-productos.js',
-  'assets/js/caja/vista-soporte.js',
+  'assets/js/pos/estado.js',
+  'assets/js/pos/main.js',
+  'assets/js/pos/nube.js',
+  'assets/js/pos/teclado.js',
+  'assets/js/pos/tickets.js',
+  'assets/js/pos/vista-ajustes.js',
+  'assets/js/pos/vista-caja.js',
+  'assets/js/pos/vista-cierre.js',
+  'assets/js/pos/vista-facturas.js',
+  'assets/js/pos/vista-fiado.js',
+  'assets/js/pos/vista-panel.js',
+  'assets/js/pos/vista-productos.js',
+  'assets/js/pos/vista-soporte.js',
   'assets/js/dueno/main.js',
   'assets/js/inicio/main.js',
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(VERSION).then(c =>
+      Promise.all(ARCHIVOS.map(u => fetch(u, { cache: 'reload' }).then(r => {
+        if (!r.ok) throw new Error(u);
+        return c.put(u, r);
+      })))
+    ).then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {

@@ -230,3 +230,73 @@ test('estrategia multi-nicho: Kiosco, Ferretería y Farmacia', () => {
   );
   assert.equal(farma.limpiarMeta({ vto: 'fecha-mala', receta: 'cualquiera' }), null);
 });
+
+test('enlace de ES Modules (imports/exports) y acciones inline registradas', () => {
+  const jsFiles = walkJs(path.join(ROOT, 'assets/js'));
+  const exportsByFile = new Map();
+
+  for (const file of jsFiles) {
+    const src = fs.readFileSync(file, 'utf8');
+    const exported = new Set();
+    for (const m of src.matchAll(/export\s+(?:async\s+)?(?:function|class|const|let|var)\s+([A-Za-z0-9_$]+)/g)) {
+      exported.add(m[1]);
+    }
+    for (const m of src.matchAll(/export\s*\{([^}]+)\}/g)) {
+      for (const part of m[1].split(',')) {
+        const clean = part.trim();
+        if (!clean) continue;
+        const asMatch = clean.match(/\bas\s+([A-Za-z0-9_$]+)$/);
+        exported.add(asMatch ? asMatch[1] : clean);
+      }
+    }
+    exportsByFile.set(path.resolve(file), exported);
+  }
+
+  for (const file of jsFiles) {
+    const src = fs.readFileSync(file, 'utf8');
+    for (const m of src.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"](\.[^'"]+)['"]/g)) {
+      const target = path.resolve(path.dirname(file), m[2]);
+      assert.ok(fs.existsSync(target), `${path.relative(ROOT, file)} importa módulo inexistente: ${m[2]}`);
+      const targetExports = exportsByFile.get(target);
+      for (const part of m[1].split(',')) {
+        const clean = part.trim();
+        if (!clean) continue;
+        const importedName = clean.split(/\s+as\s+/)[0].trim();
+        assert.ok(
+          targetExports?.has(importedName),
+          `${path.relative(ROOT, file)} importa "${importedName}" inexistente desde ${m[2]}`
+        );
+      }
+    }
+  }
+
+  const builtins = new Set(['this', 'event', 'return', 'false', 'true', 'confirm', 'alert', 'location', 'history', 'window', 'document', 'scrollTo', 'setTimeout']);
+  const apps = [
+    { html: 'app.html', dirs: ['assets/js/pos', 'assets/js/ui'], main: 'assets/js/pos/main.js' },
+    { html: 'index.html', dirs: ['assets/js/inicio'], main: 'assets/js/inicio/main.js' },
+    { html: 'admin/index.html', dirs: ['assets/js/admin'], main: 'assets/js/admin/main.js' },
+  ];
+
+  for (const appCfg of apps) {
+    const sources = [fs.readFileSync(path.join(ROOT, appCfg.html), 'utf8')];
+    for (const d of appCfg.dirs) {
+      for (const f of walkJs(path.join(ROOT, d))) {
+        sources.push(fs.readFileSync(f, 'utf8'));
+      }
+    }
+    const combined = sources.join('\n');
+    const mainSrc = fs.readFileSync(path.join(ROOT, appCfg.main), 'utf8');
+    const regMatch = mainSrc.match(/registrarAcciones\(\{([\s\S]*?)\}\)/);
+    assert.ok(regMatch, `Falta registrarAcciones en ${appCfg.main}`);
+    const registered = new Set([...regMatch[1].matchAll(/\b([A-Za-z0-9_$]+)\b/g)].map(x => x[1]));
+
+    for (const m of combined.matchAll(/\bon(?:click|input|change|keydown|keyup|submit|focus|blur)\s*=\s*["']([^"']+)["']/g)) {
+      for (const call of m[1].matchAll(/(?<![.\w$])([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
+        const fn = call[1];
+        if (!builtins.has(fn)) {
+          assert.ok(registered.has(fn), `Handler inline "${fn}()" usado en ${appCfg.html} sin registrar en ${appCfg.main}`);
+        }
+      }
+    }
+  }
+});

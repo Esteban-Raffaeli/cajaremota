@@ -22,7 +22,7 @@ CajaRemota es una aplicación **zero-build** (PHP 8.3 + ES Modules nativos + PWA
 - **`assets/js/domain/`:** funciones puras de dominio (cálculos, cobros, cierres, fiado, estadísticas, planillas Excel/CSV, datos demo). **Prohibido** referenciar `document`, `window` o `localStorage` en `domain/` para que siga siendo 100% testeable en Node.js.
 - **`assets/js/nichos/`:** perfiles y reglas declarativas por rubro (`base.js`, `catalogo.js`, `registro.js`).
 - **`assets/js/ui/`:** primitivas de interfaz (`dom.js`, `modal.js`, `notificaciones.js`, `sonidos.js`, `temas.js`).
-- **`assets/js/{caja,dueno,inicio,admin}/`:** controladores y vistas de cada aplicación.
+- **`assets/js/{pos,dueno,inicio,admin}/`:** controladores y vistas de cada aplicación.
 
 ---
 

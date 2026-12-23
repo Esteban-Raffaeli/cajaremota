@@ -32,6 +32,7 @@ import {
   mostrarAcceso,
   olvido,
   pagarMes,
+  pedirAdmin,
   pedirRecuperar,
   reenviarCodigo,
   restablecer,
@@ -40,10 +41,10 @@ import {
   subir,
   traerTodo,
   verificarCodigo,
+  ajPlanReal,
 } from './nube.js';
 import { registrarTecladoGlobal } from './teclado.js';
 import {
-  ajPlanReal,
   cambiarPw,
   cambiarSonClic,
   cambiarVolumen,
@@ -396,6 +397,8 @@ registrarAcciones({
   hacerCopia,
   recuperar,
   exportar,
+  pedirAdmin,
+  renderAjustes,
   abrirPlan,
   pagarMes,
   adherirAuto,

@@ -11,7 +11,7 @@ Sistema de caja y stock para comercios. Web: https://cajaremota.com
 | `dueno.html` | Vista del dueño en el celular |
 | `admin/` | Panel de administración SaaS |
 | `assets/css/` | Hojas de estilo modulares (`tokens.css`, `caja.css`, `dueno.css`, `inicio.css`, `admin.css`) |
-| `assets/js/` | Módulos ES nativos separados en `core/`, `domain/`, `nichos/`, `ui/`, `caja/`, `dueno/`, `inicio/`, `admin/` |
+| `assets/js/` | Módulos ES nativos separados en `core/`, `domain/`, `nichos/`, `ui/`, `pos/`, `dueno/`, `inicio/`, `admin/` |
 | `api/` | Endpoints públicos delgados en PHP 8.3 |
 | `api/_src/` | Arquitectura Limpia del servidor (`Http/`, `Infra/`, `Domain/`, `Application/`) bloqueada por `.htaccess` |
 | `sw.js` | Service Worker offline-first (PWA) |
