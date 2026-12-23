@@ -1,0 +1,17 @@
+{
+  "id": "dueno.html",
+  "name": "CajaRemota · Dueño",
+  "short_name": "Mi negocio",
+  "description": "Tus ventas, tu stock y tus cajas en vivo, desde el celular.",
+  "start_url": "dueno.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8ee",
+  "theme_color": "#2a1a12",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

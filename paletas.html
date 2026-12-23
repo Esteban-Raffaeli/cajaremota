@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CajaRemota · Opciones de paleta</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,system-ui,sans-serif;background:#f2f2f2;color:#111;padding:28px 16px 60px;-webkit-font-smoothing:antialiased}
+.top{max-width:1100px;margin:0 auto 26px}
+.top h1{font-size:28px;letter-spacing:-.8px}
+.top p{color:#666;margin-top:6px}
+.list{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.opt{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px 12px}
+.head h2{font-size:18px}
+.head span{font-size:13px;color:#777}
+.desc{padding:0 18px 14px;font-size:14px;color:#555}
+
+/* mini pantalla */
+.scr{margin:0 14px;border-radius:14px;overflow:hidden;background:var(--bg);color:var(--tx);border:1px solid rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:800;font-size:13px}
+.lg{width:22px;height:22px;border-radius:6px;background:var(--pr);display:grid;place-items:center}
+.lg i{width:10px;height:10px;border:2px solid var(--on);border-radius:2px}
+.nav .b{margin-left:auto;background:var(--ac);color:var(--onac);border-radius:99px;padding:5px 11px;font-size:11px}
+.hero{padding:10px 14px 16px}
+.chip{display:inline-block;font-size:10px;border:1px solid var(--ln);border-radius:99px;padding:3px 9px;color:var(--mu);margin-bottom:8px}
+.hero h3{font-size:24px;line-height:1.05;letter-spacing:-.8px;font-weight:800}
+.hero h3 em{font-style:normal;color:var(--hl)}
+.hero p{font-size:12px;color:var(--mu);margin:8px 0 12px}
+.btns{display:flex;gap:6px}
+.btn{border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700}
+.b1{background:var(--ac);color:var(--onac)}
+.b2{border:1.5px solid var(--ln);color:var(--tx)}
+.cart{margin:0 14px 14px;background:var(--pr);color:var(--on);border-radius:12px;padding:12px}
+.cart .r{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.cart .t{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800}
+.cart .t b{font-size:17px}
+.cart .pay{margin-top:8px;background:var(--ac);color:var(--onac);text-align:center;border-radius:8px;padding:7px;font-size:12px;font-weight:800}
+
+.sw{display:flex;gap:6px;padding:14px 18px 18px;flex-wrap:wrap}
+.sw div{flex:1;min-width:56px}
+.sw i{display:block;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.sw small{display:block;font-size:10.5px;color:#777;margin-top:4px;font-family:Consolas,monospace}
+.tag{display:inline-block;background:#111;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Paletas para CajaRemota</h1>
+  <p>Misma pantalla, distintos colores. Decime cuál te gusta, o qué mezclarías.</p>
+</div>
+
+<div class="list" id="list"></div>
+
+<script>
+// bg fondo · tx texto · mu texto suave · ln bordes · pr color principal (caja) · on texto sobre principal · ac acento (botones) · onac texto sobre acento · hl palabra destacada
+const P=[
+ {n:'1 · Noche y amarillo',k:'Clásico de kiosco',d:'Azul noche serio con amarillo cartel de kiosco. Se lee muy bien y transmite confianza.',
+  c:{bg:'#ffffff',tx:'#0f1b3d',mu:'#5b6480',ln:'#dfe3ee',pr:'#0f1b3d',on:'#ffffff',ac:'#ffc93c',onac:'#0f1b3d',hl:'#e0a800'}},
+ {n:'2 · Grafito y lima',k:'Moderno',d:'Negro grafito con verde lima eléctrico. Mantiene lo minimalista del blanco y negro pero con energía.',
+  c:{bg:'#f7f7f5',tx:'#161616',mu:'#666',ln:'#e2e2de',pr:'#161616',on:'#ffffff',ac:'#c6f432',onac:'#161616',hl:'#7aa800'}},
+ {n:'3 · Crema y tomate',k:'Retro de barrio',d:'Fondo crema cálido con rojo tomate. Recuerda a los carteles de almacén, cercano y popular.',
+  c:{bg:'#fff8ee',tx:'#2a1a12',mu:'#7a6656',ln:'#eedfca',pr:'#2a1a12',on:'#fff8ee',ac:'#e63b2e',onac:'#ffffff',hl:'#e63b2e'}},
+ {n:'4 · Verde caja',k:'Plata y ganancias',d:'Verde bosque y menta. Asocia con dinero y "todo en orden". Tranquilo para muchas horas de uso.',
+  c:{bg:'#f1f8f3',tx:'#0e2e1f',mu:'#557063',ln:'#d4e8db',pr:'#0e5e3a',on:'#ffffff',ac:'#18a058',onac:'#ffffff',hl:'#18a058'}},
+ {n:'5 · Violeta y coral',k:'Marca joven',d:'Violeta profundo con coral. Distinto a todos los sistemas de caja, fácil de recordar como marca.',
+  c:{bg:'#f7f5ff',tx:'#21143f',mu:'#6c6390',ln:'#e4def7',pr:'#2b1b4d',on:'#ffffff',ac:'#ff7a59',onac:'#ffffff',hl:'#ff7a59'}},
+ {n:'6 · Blanco, negro y naranja',k:'Lo de antes, con chispa',d:'La vista previa actual con un solo acento naranja en botones y destacados.',
+  c:{bg:'#ffffff',tx:'#0a0a0a',mu:'#6b6b6b',ln:'#e6e6e6',pr:'#0a0a0a',on:'#ffffff',ac:'#ff6b00',onac:'#ffffff',hl:'#ff6b00'}},
+ {n:'7 · Modo oscuro azul',k:'Para pantallas todo el día',d:'Fondo oscuro que cansa menos la vista en turnos largos, con celeste como acento.',
+  c:{bg:'#0e1420',tx:'#eef2f8',mu:'#8b97ab',ln:'#263042',pr:'#1a2335',on:'#eef2f8',ac:'#3ea6ff',onac:'#06101e',hl:'#3ea6ff'}},
+ {n:'8 · Turquesa y arena',k:'Fresco',d:'Turquesa con fondo arena. Liviano y amigable, se siente más "app" que "sistema".',
+  c:{bg:'#fbf7f0',tx:'#11302f',mu:'#5f7473',ln:'#ebe2d2',pr:'#0f4c4a',on:'#ffffff',ac:'#14b8a6',onac:'#ffffff',hl:'#0f9488'}}
+];
+const L=document.getElementById('list');
+L.innerHTML=P.map(p=>{
+ const v=Object.entries(p.c).map(([a,b])=>`--${a}:${b}`).join(';');
+ const sw=[['Fondo',p.c.bg],['Principal',p.c.pr],['Acento',p.c.ac],['Texto',p.c.tx]];
+ return `<div class="opt">
+  <div class="head"><h2>${p.n}</h2><span>${p.k}</span></div>
+  <p class="desc">${p.d}</p>
+  <div class="scr" style="${v}">
+   <div class="nav"><span class="lg"><i></i></span>CajaRemota<span class="b">Crear cuenta</span></div>
+   <div class="hero">
+    <span class="chip">Hecho para kioscos</span>
+    <h3>Tu kiosco, <em>bajo control</em> desde el primer día.</h3>
+    <p>Escaneá, cobrá y mirá tu stock en tiempo real.</p>
+    <div class="btns"><span class="btn b1">Empezar gratis →</span><span class="btn b2">Ver funciones</span></div>
+   </div>
+   <div class="cart">
+    <div class="r"><span>Alfajor triple</span><span>$1.200</span></div>
+    <div class="r"><span>Agua 500 ml ×2</span><span>$1.800</span></div>
+    <div class="t"><span>Total</span><b>$3.000</b></div>
+    <div class="pay">Cobrar</div>
+   </div>
+  </div>
+  <div class="sw">${sw.map(([t,c])=>`<div><i style="background:${c}"></i><small>${t}<br>${c}</small></div>`).join('')}</div>
+ </div>`}).join('');
+</script>
+</body>
+</html>

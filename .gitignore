@@ -1,0 +1,23 @@
+# Contraseñas: nunca van al repositorio
+config-cajaremota.php
+config-*.php
+!config-ejemplo.php
+.env*
+*.pem
+*.key
+
+# Datos y copias
+*.sql
+*.db
+*.zip
+*.log
+
+# Copia local de las pruebas
+pruebas/_local/
+__pycache__/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
